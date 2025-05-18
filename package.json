@@ -14,10 +14,21 @@
   "contributes": {
     "commands": [
       {
-        "command": "mumemo.helloWorld",
-        "title": "Hello World"
+        "command": "mumemo.createNote",
+        "title": "mumemo: Create Note"
       }
-    ]
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "mumemo Configuration",
+      "properties": {
+        "mumemo.memoDirectory": {
+          "type": "string",
+          "default": "/Users/dagezi/mumemo",
+          "description": "The directory where memos will be saved. Leave empty to use the default directory."
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run package",
@@ -34,7 +45,7 @@
     "test": "vscode-test"
   },
   "devDependencies": {
-    "@types/vscode": "^1.100.0",
+    "@types/vscode": "^1.050.0",
     "@types/mocha": "^10.0.7",
     "@types/node": "20.x",
     "@typescript-eslint/eslint-plugin": "^7.14.1",
