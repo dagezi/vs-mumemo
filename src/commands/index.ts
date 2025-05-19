@@ -5,11 +5,14 @@ function pad(num: number, digits: number = 2): string {
 }
 
 export async function createNote() {
-    const now = new Date();
-    const noteName = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
     const config = vscode.workspace.getConfiguration('mumemo');
-    const directory = config.get<string>('memoDirectory');
-    const filePath = `${directory}/${noteName}.md`;
+    const baseDirectory = config.get<string>('memoDirectory');
+
+    const now = new Date();
+    const subDirectory = `${now.getFullYear()}/${pad(now.getMonth() + 1)}`
+    const noteName = `${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+
+    const filePath = `${baseDirectory}/${subDirectory}/${noteName}.md`;
     const uri = vscode.Uri.file(filePath);
 
     await vscode.workspace.fs.writeFile(uri, new Uint8Array());
