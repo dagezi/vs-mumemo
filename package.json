@@ -18,6 +18,12 @@
         "title": "mumemo: Create Note"
       }
     ],
+    "keybindings": [
+      {
+        "command": "mumemo.createNote",
+        "mac": "cmd+n"
+      }
+    ],
     "configuration": {
       "type": "object",
       "title": "mumemo Configuration",
